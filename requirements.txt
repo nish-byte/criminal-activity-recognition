@@ -1,0 +1,17 @@
+# Core video analysis and web interface
+torch
+torchvision
+ultralytics
+opencv-python
+numpy
+Flask
+tqdm
+
+# Research and scene graph components
+scipy
+pandas
+Pillow
+h5py
+dill
+six
+Cython

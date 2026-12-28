@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Criminal Activity Detection</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: radial-gradient(circle at top,#1b1f3a,#0a0c18);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:500px;
+background:#1f2344;
+border-radius:12px;
+padding:40px;
+text-align:center;
+box-shadow:0px 0px 40px rgba(0,0,0,0.6);
+}
+
+.upload-box{
+border:2px dashed #666;
+padding:40px;
+border-radius:10px;
+margin:20px 0;
+}
+
+button{
+background:linear-gradient(90deg,#7a5cff,#b46cff);
+border:none;
+padding:12px 25px;
+border-radius:8px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.progress{
+width:100%;
+background:#2b2f55;
+height:12px;
+border-radius:10px;
+margin-top:20px;
+overflow:hidden;
+}
+
+.progress-bar{
+width:0%;
+height:100%;
+background:#8a7dff;
+}
+
+.steps{
+margin-top:20px;
+text-align:left;
+}
+
+.step{
+margin:10px 0;
+}
+
+.done{
+color:#7dffb1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎥 Criminal Activity Detection</h1>
+<p>Upload CCTV footage to detect weapons and assign roles</p>
+
+<form id="uploadForm">
+
+<div class="upload-box">
+<input type="file" name="video" required>
+</div>
+
+<button type="submit">Start Processing</button>
+
+</form>
+
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+
+<p id="percent">0%</p>
+
+<div class="steps">
+<div class="step" id="s1">⬜ Video Uploaded</div>
+<div class="step" id="s2">⬜ Detecting Objects</div>
+<div class="step" id="s3">⬜ Tracking & Relations</div>
+<div class="step" id="s4">⬜ Generating Output</div>
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("uploadForm").addEventListener("submit", async function(e){
+
+e.preventDefault()
+
+let formData = new FormData(this)
+
+await fetch("/upload",{
+method:"POST",
+body:formData
+})
+
+checkProgress()
+
+})
+
+async function checkProgress(){
+
+let response = await fetch("/progress")
+let percent = await response.text()
+
+document.getElementById("bar").style.width = percent + "%"
+document.getElementById("percent").innerText = percent + "%"
+
+if(percent >=25) document.getElementById("s1").classList.add("done")
+if(percent >=50) document.getElementById("s2").classList.add("done")
+if(percent >=75) document.getElementById("s3").classList.add("done")
+if(percent >=100) document.getElementById("s4").classList.add("done")
+
+if(percent <100){
+setTimeout(checkProgress,1000)
+}
+
+}
+
+</script>
+
+</body>
+</html>

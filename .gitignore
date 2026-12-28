@@ -1,0 +1,48 @@
+# Ignore everything by default
+*
+
+# Allow directory traversal
+!*/
+
+# Source code and documentation
+!*.py
+!*.html
+!*.css
+!*.js
+!*.yaml
+!*.yml
+!*.md
+!requirements*.txt
+!LICENSE*
+!.gitignore
+
+# Python and IDE artifacts
+**/__pycache__/
+**/.idea/
+**/.vscode/
+**/.venv/
+**/venv/
+**/.ipynb_checkpoints/
+
+# Sensitive configuration
+**/.env
+**/.env.*
+**/*credentials*.json
+**/*.pem
+**/*.key
+
+# Datasets and embeddings
+/data/
+/demo/data/
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Generated outputs
+/demo/final_outputs*/
+
+# Cython extension source
+!*.pyx
